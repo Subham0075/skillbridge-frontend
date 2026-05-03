@@ -15,7 +15,7 @@ export default function Login() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    axios.post(`${import.meta.env.VITE_API_URL}/api/login`, form)
+    axios.post(`${import.meta.env.VITE_API_URL}/api/auths/login`, form)
       .then(res => {
         alert("Login successful");
         localStorage.setItem("user", JSON.stringify(res.data.user));
