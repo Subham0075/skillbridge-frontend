@@ -6,7 +6,7 @@ export default function Jobs() {
 
   useEffect(() => {
     axios
-      .get("http://127.0.0.1:5000/api/jobs/")
+      .get(`${import.meta.env.VITE_API_URL}/api/jobs`)
       .then((res) => {
         setJobs(res.data);
       })
@@ -24,7 +24,7 @@ export default function Jobs() {
   }
 
   axios
-    .post("http://127.0.0.1:5000/api/applications/apply", {
+    .post(`${import.meta.env.VITE_API_URL}/api/applications/apply`, {
       user_id: user.id,
       job_id: jobId,
     })

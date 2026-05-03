@@ -10,7 +10,7 @@ export default function MyApplications() {
     if (!user) return;
 
     axios
-      .get(`http://127.0.0.1:5000/api/applications/user/${user.id}`)
+      .get(`${import.meta.env.VITE_API_URL}/api/applications/user/${user.id}`)
       .then((res) => {
         setJobs(res.data);
       })
